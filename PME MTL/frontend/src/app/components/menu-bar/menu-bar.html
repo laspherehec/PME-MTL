@@ -1,13 +1,13 @@
 <header class="menu-bar">
-  <div class="menu-bar__brand">
+  <a class="menu-bar__brand" routerLink="/">
     <p class="menu-bar__title">{{ 'commun.menu_bar.east_perspective' | transloco }}</p>
     <p class="menu-bar__subtitle">PME MTL x La Sphère HEC Montréal</p>
-  </div>
+  </a>
 
   <nav class="menu-bar__items" aria-label="Menu principal">
-    <span class="menu-bar__item menu-bar__item--territory">{{
+    <a class="menu-bar__item menu-bar__item--territory" routerLink="/territories">{{
       'commun.menu_bar.territory' | transloco
-    }}</span>
+    }}</a>
     <span class="menu-bar__item menu-bar__item--thematic">{{
       'commun.menu_bar.thematic' | transloco
     }}</span>

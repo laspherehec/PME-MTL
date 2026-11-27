@@ -220,7 +220,7 @@
         "higher": "Higher",
         "description_below_graphs": "Business leaders compare themselves with their competitors. These perceptions are not an objective economic ranking.",
         "base": "Base: business owners"
-      },
+    
       },
       "territories": {
         "anjou": "Anjou",
@@ -238,7 +238,7 @@
         "positive_gap_explanation": "A positive gap indicates a higher share. It does not demonstrate a statistically significant difference."
       }
     }
-  },
+  }},
   "comparison_page": {
     "label": "Putting Data into Perspective",
     "title": "Put Data into Perspective",

@@ -173,15 +173,49 @@
   font-size: clamp(1.4rem, 3vw, 2rem);
 }
 
+.territory-dashboard__theme-heading {
+  padding: 0 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+}
+
 .territory-dashboard__theme-heading p {
   margin: 1rem 0 0;
-  color: #fff;
+  color: #62e2df;
   font-size: 1.1rem;
+  font-weight: 400;
   line-height: 1.6;
 }
 
+.territory-dashboard__explore-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.territory-dashboard__explore-arrow {
+  color: #62e2df;
+  font-size: 1.4rem;
+}
+
+.territory-dashboard__details {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  background-color: #052f56;
+}
+
 .territory-dashboard__metric {
-  margin-top: 2rem;
+  margin: 0;
 }
 
 .territory-dashboard__subtitle {
@@ -195,7 +229,8 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  column-gap: 4rem;
+  row-gap: 0.75rem;
   margin-top: 1rem;
 }
 
@@ -219,9 +254,10 @@
 }
 
 .territory-dashboard__comparison {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgb(255 255 255 / 25%);
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  background-color: rgb(255 255 255 / 3%);
 }
 
 .territory-dashboard__comparison h4 {
@@ -250,12 +286,17 @@
 }
 
 .territory-dashboard__comparison-table thead th {
-  color: #62e2df;
+  color: #add8e6;
   font-weight: 700;
 }
 
 .territory-dashboard__comparison-table tbody th {
   font-weight: 500;
+}
+
+.territory-dashboard__gap-value {
+  color: #62e2df;
+  font-weight: 700;
 }
 
 .territory-dashboard__comparison-note {
@@ -308,6 +349,10 @@
   }
 
   .territory-dashboard__theme {
+    padding: 1.25rem;
+  }
+
+  .territory-dashboard__details {
     padding: 1.25rem;
   }
 
