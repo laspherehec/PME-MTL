@@ -10,7 +10,7 @@
     "return": "Back",
     "open": "Open",
     "bottom_part": {
-      "initiative": "An initiative of PME MTL EST-de-l'Île, with La Sphère HEC Montréal.",
+      "initiative": "An initiative of PME MTL EST-de-l'Île, with La sphère HEC Montréal.",
       "how_to_read_data": "How to read this data",
       "contact": "Contact"
     }
@@ -238,7 +238,7 @@
       },
       "stats": {
         "gap_with_other_territories": "Gap with other four territories",
-        "minus_reference": "minus each reference · same indicator",
+        "minus_reference": "minus each reference for the same indicator",
         "reference_territory": "Reference territory",
         "share": "Share",
         "gap": "Gap",

@@ -10,7 +10,7 @@
         "return": "Retour",
         "open": "Ouvrir",
         "bottom_part": {
-            "initiative": "Une initiative de PME MTL EST-de-l'Île, avec La Sphère HEC Montréal.",
+            "initiative": "Une initiative de PME MTL EST-de-l'Île, avec La sphère HEC Montréal.",
             "how_to_read_data": "Comment lire ces données",
             "contact": "Contact"
         }
@@ -239,7 +239,7 @@
             },
             "stats": {
                 "gap_with_other_territories": "Écarts avec les quatre autres territoires",
-                "minus_reference": "moins chaque référence · même indicateur",
+                "minus_reference": "moins chaque référence pour le même indicateur",
                 "reference_territory": "Territoire de référence",
                 "share": "Part",
                 "gap": "Écart",
