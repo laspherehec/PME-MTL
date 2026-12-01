@@ -61,12 +61,42 @@
   </section>
 
   <section class="territory-dashboard" aria-labelledby="territory-dashboard-title">
-    <h2 id="territory-dashboard-title">
-      {{ 'territory_page.dashboard.your_dashboard' | transloco }}
-    </h2>
-    <p class="territory-dashboard__description">
-      {{ 'territory_page.dashboard.description_general' | transloco }}
-    </p>
+    <div class="territory-dashboard__header">
+      <div class="territory-dashboard__header-copy">
+        <div class="territory-dashboard__heading-row">
+          <h2 id="territory-dashboard-title">
+            {{ 'territory_page.dashboard.your_dashboard' | transloco }}
+          </h2>
+          @if (territoryId) {
+            <nav class="territory-dashboard__theme-nav" aria-label="Thèmes du tableau de bord">
+              @for (dashboardTheme of dashboardThemes(); track dashboardTheme.theme.id) {
+                <button
+                  type="button"
+                  [attr.aria-label]="
+                    dashboardTheme.theme.number +
+                    ' / ' +
+                    ('territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.title'
+                      | transloco)
+                  "
+                  (click)="scrollToTheme(dashboardTheme.theme.id)"
+                >
+                  {{ dashboardTheme.theme.number }}
+                  <span class="territory-dashboard__theme-tooltip" aria-hidden="true">
+                    {{
+                      'territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.title'
+                        | transloco
+                    }}
+                  </span>
+                </button>
+              }
+            </nav>
+          }
+        </div>
+        <p class="territory-dashboard__description">
+          {{ 'territory_page.dashboard.description_general' | transloco }}
+        </p>
+      </div>
+    </div>
 
     @if (territoryId) {
       <div class="territory-dashboard__themes">

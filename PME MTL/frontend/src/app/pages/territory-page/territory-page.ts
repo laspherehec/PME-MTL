@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -219,6 +220,7 @@ function createDashboardBars(
 })
 export class TerritoryPage {
   readonly territoryId: TerritoryId | null;
+  private readonly document = inject(DOCUMENT);
   readonly dashboardThemes = computed(() => {
     const territoryId = this.territoryId;
     if (!territoryId) {
@@ -254,5 +256,11 @@ export class TerritoryPage {
       this.territoryId = null;
       void inject(Router).navigateByUrl('/territories');
     }
+  }
+
+  scrollToTheme(themeId: string): void {
+    this.document
+      .getElementById(`territory-theme-title-${themeId}`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }
