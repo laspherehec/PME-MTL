@@ -211,6 +211,14 @@
                 }
               </div>
 
+              <p class="territory-dashboard__charts-description">
+                {{
+                  'territory_page.dashboard.themes.' +
+                    dashboardTheme.theme.id +
+                    '.description_below_graphs' | transloco
+                }}
+              </p>
+
               <section
                 class="territory-dashboard__comparison"
                 [attr.aria-labelledby]="'territory-stats-title-' + dashboardTheme.theme.id"
