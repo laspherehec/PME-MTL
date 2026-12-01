@@ -1,0 +1,267 @@
+<main class="territory-page">
+  <section class="territory-intro" aria-labelledby="territory-title">
+    <div class="territory-intro__topline">
+      <a class="territory-intro__back" routerLink="/territories">
+        <span aria-hidden="true">←</span>
+        {{ 'territory_page.intro.all_territories' | transloco }}
+      </a>
+      <div class="territory-intro__badges">
+        <span class="territory-intro__badge">
+          {{ 'territory_page.intro.territorial_portrait' | transloco }}
+        </span>
+        <p class="territory-page__notice">{{ 'temp.fake_data' | transloco }}</p>
+      </div>
+    </div>
+
+    @if (territoryId) {
+      <h1 id="territory-title">
+        {{ 'territory_page.dashboard.territories.' + territoryId | transloco }}
+      </h1>
+    }
+    <p class="territory-intro__description">
+      {{ 'territory_page.intro.essential_signs' | transloco }}
+    </p>
+
+    <div class="territory-intro__actions">
+      <a class="territory-intro__action territory-intro__action--outlined" routerLink="TODO">
+        {{ 'territory_page.intro.compare_this_territory' | transloco }}
+      </a>
+      <a class="territory-intro__action" routerLink="/territories">
+        {{ 'territory_page.intro.change_territory' | transloco }}
+      </a>
+    </div>
+
+    <div class="territory-intro__stats">
+      <article class="territory-stat">
+        <h2 class="territory-stat__label">{{ 'territory_page.intro.theme' | transloco }}</h2>
+        <p class="territory-stat__value">07</p>
+        <p class="territory-stat__caption">{{ 'territory_page.intro.seven_angles' | transloco }}</p>
+      </article>
+
+      <article class="territory-stat">
+        <h2 class="territory-stat__label">{{ 'territory_page.intro.respondents' | transloco }}</h2>
+        <p class="territory-stat__value">-</p>
+      </article>
+
+      <article class="territory-stat">
+        <h2 class="territory-stat__label">
+          {{ 'territory_page.intro.positionning_by_indicator' | transloco }}
+        </h2>
+        <p class="territory-stat__value territory-stat__value--territories">
+          <span class="territory-stat__number">4</span>
+          <span class="territory-stat__unit">{{
+            'territory_page.intro.territories' | transloco
+          }}</span>
+        </p>
+        <p class="territory-stat__caption">
+          {{ 'territory_page.intro.same_question' | transloco }}
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="territory-dashboard" aria-labelledby="territory-dashboard-title">
+    <div class="territory-dashboard__header">
+      <div class="territory-dashboard__header-copy">
+        <div class="territory-dashboard__heading-row">
+          <h2 id="territory-dashboard-title">
+            {{ 'territory_page.dashboard.your_dashboard' | transloco }}
+          </h2>
+          @if (territoryId) {
+            <nav class="territory-dashboard__theme-nav" aria-label="Thèmes du tableau de bord">
+              @for (dashboardTheme of dashboardThemes(); track dashboardTheme.theme.id) {
+                <button
+                  type="button"
+                  [attr.aria-label]="
+                    dashboardTheme.theme.number +
+                    ' / ' +
+                    ('territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.title'
+                      | transloco)
+                  "
+                  (click)="scrollToTheme(dashboardTheme.theme.id)"
+                >
+                  {{ dashboardTheme.theme.number }}
+                  <span class="territory-dashboard__theme-tooltip" aria-hidden="true">
+                    {{
+                      'territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.title'
+                        | transloco
+                    }}
+                  </span>
+                </button>
+              }
+            </nav>
+          }
+        </div>
+        <p class="territory-dashboard__description">
+          {{ 'territory_page.dashboard.description_general' | transloco }}
+        </p>
+      </div>
+    </div>
+
+    @if (territoryId) {
+      <div class="territory-dashboard__themes">
+        @for (
+          dashboardTheme of dashboardThemes();
+          track dashboardTheme.theme.id;
+          let last = $last
+        ) {
+          <article
+            class="territory-dashboard__theme"
+            [class.territory-dashboard__theme--wide]="last"
+          >
+            <header class="territory-dashboard__theme-heading">
+              <h3 [id]="'territory-theme-title-' + dashboardTheme.theme.id">
+                {{ dashboardTheme.theme.number }} /
+                {{
+                  'territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.title'
+                    | transloco
+                }}
+              </h3>
+              <p>
+                {{
+                  'territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.question'
+                    | transloco
+                }}
+              </p>
+            </header>
+
+            <section class="territory-dashboard__details">
+              <section class="territory-dashboard__metric">
+                <p class="territory-dashboard__subtitle">
+                  {{
+                    'territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.subtitle'
+                      | transloco
+                  }}
+                </p>
+                <div class="territory-dashboard__percentage">
+                  <strong>{{ dashboardTheme.values.mainPercentage }}%</strong>
+                  <p>
+                    {{
+                      'territory_page.dashboard.themes.' +
+                        dashboardTheme.theme.id +
+                        '.description_right_of_percentage' | transloco
+                    }}
+                  </p>
+                </div>
+                @if (dashboardTheme.theme.hasPercentageBottomDescription) {
+                  <p class="territory-dashboard__percentage-note">
+                    {{
+                      'territory_page.dashboard.themes.' +
+                        dashboardTheme.theme.id +
+                        '.description_bottom_of_percentage' | transloco
+                    }}
+                  </p>
+                }
+              </section>
+
+              <div
+                class="territory-dashboard__charts"
+                [class.territory-dashboard__charts--two]="dashboardTheme.charts.length === 2"
+                [class.territory-dashboard__charts--eight]="dashboardTheme.charts.length === 8"
+              >
+                @for (chart of dashboardTheme.charts; track chart.id) {
+                  <article class="territory-dashboard__chart">
+                    @if (chart.descriptionKey && chart.descriptionPosition === 'top') {
+                      <p class="territory-dashboard__chart-description">
+                        {{ chart.descriptionKey | transloco }}
+                      </p>
+                    }
+                    <div class="territory-dashboard__chart-heading">
+                      <h4 class="territory-dashboard__chart-title">
+                        {{ chart.labelKey | transloco }}
+                      </h4>
+                      @if (chart.chartType !== 'bar_stacked') {
+                        <strong
+                          class="territory-dashboard__bar-value"
+                          [class.territory-dashboard__bar-value--primary]="chart.color === 'primary'"
+                        >
+                          {{ chart.value }}%
+                        </strong>
+                      }
+                    </div>
+                    @if (chart.descriptionKey && chart.descriptionPosition === 'middle') {
+                      <p class="territory-dashboard__chart-description">
+                        {{ chart.descriptionKey | transloco }}
+                      </p>
+                    }
+
+                    <div class="territory-dashboard__chart-plot">
+                      <canvas
+                        baseChart
+                        [type]="'bar'"
+                        [data]="chart.chartData"
+                        [options]="chart.chartOptions"
+                        [plugins]="chart.chartPlugins"
+                        role="img"
+                        [attr.aria-label]="chart.labelKey | transloco"
+                      ></canvas>
+                    </div>
+
+                    @if (chart.descriptionPosition === 'bottom' && chart.segments.length > 0) {
+                      <p class="territory-dashboard__chart-bottom-description">
+                        @for (segment of chart.segments; track segment.key; let last = $last) {
+                          <span>{{ segment.labelKey | transloco }} {{ segment.percentage }}%</span>
+                          @if (!last) {
+                            <span aria-hidden="true">-</span>
+                          }
+                        }
+                      </p>
+                    }
+                  </article>
+                }
+              </div>
+
+              <section
+                class="territory-dashboard__comparison"
+                [attr.aria-labelledby]="'territory-stats-title-' + dashboardTheme.theme.id"
+              >
+                <h4 [id]="'territory-stats-title-' + dashboardTheme.theme.id">
+                  {{ 'territory_page.dashboard.stats.gap_with_other_territories' | transloco }}
+                </h4>
+                <p class="territory-dashboard__comparison-description">
+                  {{ 'territory_page.dashboard.territories.' + territoryId | transloco }}
+                  {{ 'territory_page.dashboard.stats.minus_reference' | transloco }}
+                </p>
+
+                <table class="territory-dashboard__comparison-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        {{ 'territory_page.dashboard.stats.reference_territory' | transloco }}
+                      </th>
+                      <th scope="col">{{ 'territory_page.dashboard.stats.share' | transloco }}</th>
+                      <th scope="col">{{ 'territory_page.dashboard.stats.gap' | transloco }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (stat of dashboardTheme.comparisonStats; track stat.territoryId) {
+                      <tr>
+                        <th scope="row">
+                          {{
+                            'territory_page.dashboard.territories.' + stat.territoryId | transloco
+                          }}
+                        </th>
+                        <td>{{ stat.share }}%</td>
+                        <td class="territory-dashboard__gap-value">
+                          {{ stat.gap > 0 ? '+' : '' }}{{ stat.gap }} pts
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+                <p class="territory-dashboard__comparison-note">
+                  {{ 'territory_page.dashboard.stats.positive_gap_explanation' | transloco }}
+                </p>
+              </section>
+            </section>
+
+            <button class="territory-dashboard__explore-button" type="button">
+              <span>{{ 'territory_page.dashboard.explore_all_data' | transloco }}</span>
+              <span class="territory-dashboard__explore-arrow" aria-hidden="true">→</span>
+            </button>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>

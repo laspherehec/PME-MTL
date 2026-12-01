@@ -10,7 +10,7 @@
         "return": "Retour",
         "open": "Ouvrir",
         "bottom_part": {
-            "initiative": "Une initiative de PME MTL EST-de-l'Île",
+            "initiative": "Une initiative de PME MTL EST-de-l'Île, avec La sphère HEC Montréal.",
             "how_to_read_data": "Comment lire ces données",
             "contact": "Contact"
         }
@@ -45,6 +45,208 @@
         "explore_by_thematic": "Explorer par thématique",
         "compare_territories": "Comparer les territoires"
     },
+    "territory_page": {
+        "intro": {
+            "all_territories": "Tous les territoires",
+            "territorial_portrait": "PORTRAIT TERRITORIAL",
+            "essential_signs": "Les signaux essentiels de votre territoire, puis toutes les données pour approfondir.",
+            "compare_this_territory": "Comparer ce territoire",
+            "change_territory": "Changer de territoire",
+            "theme": "Thématiques",
+            "territory": "Territoire",
+            "territories": "territoires",
+            "respondents": "Répondants",
+            "positionning_by_indicator": "Positionnement par indicateur",
+            "seven_angles": "Sept angles de lecture",
+            "same_question": "Même question, même profil, quatre écarts en points"
+        },
+        "dashboard": {
+            "your_dashboard": "Votre tableau de bord",
+            "description_general": "Chaque aperçu présente une question précise, un indicateur et quatre écarts comparables.",
+            "base_2": "réponses valides",
+            "explore_all_data": "Explorer toutes les données",
+            "themes": {
+                "territorial_coordination": {
+                    "title": "Coordonitation territoriale",
+                    "question": "Qu'est-ce qui facilite l'activité et la coordination?",
+                    "subtitle": "Télécommunications jugées suffisantes",
+                    "description_right_of_percentage": "% de réponses 4-5 à la question sur les télécommunications",
+                    "description_bottom_of_percentage": "Infrastructure · part d'accord (4-5) · échelle 0-100%",
+                    "bars": {
+                        "telecommunications": {
+                            "label": "Télécommunications"
+                        },
+                        "logistics_merchandise_transport": {
+                            "label": "Logistique et transport de marchandises"
+                        },
+                        "public_transport": {
+                            "label": "Transport collectif"
+                        }
+                    },
+                    "description_below_graphs": "Comparer des leviers précis: les trois barres représentent trois questions distinctes",
+                    "reference_territory": "Territoire de référence",
+                    "base": "Base: propriétaires d'entreprise"
+                },
+                "cooperation_and_competition": {
+                    "title": "Coopération et concurrence",
+                    "question": "Avec quels acteurs coopère-t-on le plus?",
+                    "subtitle": "Coopération avec les acteurs insitutionnels locaux",
+                    "description_right_of_percentage": "% de réponses 1-2, du côté coopération",
+                    "bars": {
+                        "institutions_same_territory": {
+                            "label": "Institutions du même territoire"
+                        },
+                        "support_accompaniement": {
+                            "label": "Soutien et accompagnement"
+                        },
+                        "business_same_sector": {
+                            "label": "Entreprises du même secteur"
+                        }
+                    },
+                    "bar_description": {
+                        "cooperation": "Coopération",
+                        "neutre": "Neutre",
+                        "competition": "Concurrence"
+                    },
+                 
+                    "description_below_graphs": "Une même relation peut être coopérative, neutre ou concurrentielle. Lire toute la description.",
+                    "base": "Base: propriétaires d'entreprise"
+                },
+                "ecological_transition_circular_economy": {
+                    "title": "Transition écologique et économie circulaire",
+                    "question": "Quelles priorités et quelles pratiques écologiques?",
+                    "subtitle": "Achats responsables: mise en œuvre élevée",
+                    "description_right_of_percentage": "% de réponses 4-5 sur la mise en œuvre d'achats responsables",
+                    "priority_public_actors": "PRIORITÉS · acteurs publics",
+                    "bars": {
+                        "responsable_purchases_priority": {
+                            "label": "Achats responsables · priorité élevée"
+                        },
+                        "responsable_purchases_implementation": {
+                            "label": "Achats responsables · mise en œuvre élevée"
+                        },
+                        "energy_water_management": {
+                            "label": "Gestion de l'énergie et de l'eau"
+                        }
+                    },
+                    "bar_description": {
+                        "responsable_purchases_priority": "PRIORITÉS · acteurs publics",
+                        "responsable_purchases_implementation": "PRATIQUES · propriétaires d'entreprise",
+                        "energy_water_management": "PRATIQUES · propriétaires d'entreprise"
+                    },
+                    "description_below_graphs": "Priorités des acteurs publics et pratiques des entreprises: deux publics distincts, sans soustraction entre eux.",
+                    "base": "Base: propriétaires d'entreprise"
+                },
+                "attractivity": {
+                    "title": "Attractivité",
+                    "question": "Comment les porteurs perçoivent-ils l'Est selon le territoire envisagé?",
+                    "subtitle": "Logistique de l'Est jugée attractive",
+                    "description_right_of_percentage": "% de réponses 4-5 sur la logistique de l'Est",
+                    "description_bottom_of_percentage": "Porteurs visant chaque territoire: accord (4-5) · 0-100%",
+                    "selected": "sélectionné",
+                    "description_below_graphs": "L'attractivité porte sur l'Est de Montréal. Les écarts ci-dessous comparent les perceptions des porteurs selon leur territoire envisagé, ces groupes peuvent se recouper",
+                    "base": "Base: futurs entrepreneurs ayant indiqué un territoire envisagé"
+                },
+                "artificial_intelligence": {
+                    "title": "Intelligence artificielle",
+                    "question": "Les organisations se préparent-elles à l'IA?",
+                    "subtitle": "Envisager l'adoption de l'IA",
+                    "description_right_of_percentage": "% de réponses 4-5 à «J'envisagerais d'adopter l'IA.»",
+                    "bars": {
+                        "intention": {
+                            "label": "Intention"
+                        },
+                        "resources": {
+                            "label": "Ressources"
+                        }
+                    },
+                    "bar_description": {
+                        "intention": "Envisager d'adopter l'IA",
+                        "resources": "Dispose de ressources pour créer des applications"
+                    },
+                    "consider_using_ai": "Envisager d'adopter l'IA",
+                    "has_resources_create_app": "Dispose de ressources pour créer des applications",
+                    "same_public": "Même public · deux questions · part d'accord (4-5)",
+                    "description_below_graphs": "L'intention et les ressources sont deux réponses distinctes. Elles ne mesurent pas un taux d'usage réel de l'IA.",
+                    "base": "Base: propriétaires d'entreprise"
+                },
+                "innovation": {
+                    "title": "Innovation",
+                    "question": "Dans quels domaines les entreprises ont-elles innové?",
+                    "subtitle": "Innovation de produits au cours des 3 dernières années",
+                    "description_right_of_percentage": "% de «Oui» à l'introduction de produits nouveaux ou améliorés",
+                    "bars": {
+                        "products": {
+                            "label": "Produits"
+                        },
+                        "services": {
+                            "label": "Services"
+                        },
+                        "production": {
+                            "label": "Production/prestations"
+                        },
+                        "distribution": {
+                            "label": "Distribution/logistique"
+                        },
+                        "marketing": {
+                            "label": "Marketing/vente"
+                        },
+                        "information": {
+                            "label": "Information/communication"
+                        },
+                        "management": {
+                            "label": "Gestion/organisation"
+                        },
+                        "product_development": {
+                            "label": "Développement de produits"
+                        }
+                    },
+                    "number_yes": "Part de «Oui» · chaque forme sur une échelle de 0 à 100%",
+                    "description_below_graphs": "Plusieurs formes peuvent coexister dans une entreprise. Les pourcentage ne s'additionnent pas.",
+                    "base": "Base: propriétaires d'entreprise"
+                },
+                "performance": {
+                    "title": "Performance",
+                    "question": "Comment les entreprises se situent-elles face aux concurrents?",
+                    "subtitle": "Croissance perçue supérieure aux concurrents",
+                    "description_right_of_percentage": "% de réponses 4-5 à la question sur la croissance",
+                    "bars": {
+                        "growth": {
+                            "label": "Croissance"
+                        },
+                        "profitability": {
+                            "label": "Rentabilité"
+                        },
+                        "share_market": {
+                            "label": "Part de marché"
+                        }
+                    },
+                    "bar_description": {
+                        "lower": "Inférieure",
+                        "same": "Semblable",
+                        "higher": "Supérieure"
+                    },
+                    "description_below_graphs": "Les dirigeants se comparents à leurs concurrents. Ces perceptions ne constituent pas un classement économique objectif.",
+                    "base": "Base: propriétaires d'entreprise"
+                }
+            },
+            "territories": {
+                "anjou": "Anjou",
+                "montreal_nord": "Montréal-Nord",
+                "saint_leonard": "Saint-Léonard",
+                "riviere_des_prairies": "Rivière-des-Prairies-Pointe-aux-Trembles",
+                "montreal_est": "Montréal-Est"
+            },
+            "stats": {
+                "gap_with_other_territories": "Écarts avec les quatre autres territoires",
+                "minus_reference": "moins chaque référence pour le même indicateur",
+                "reference_territory": "Territoire de référence",
+                "share": "Part",
+                "gap": "Écart",
+                "positive_gap_explanation": "Un écart positif indique une part plus élevée. Il ne démontre pas une différence significative."
+            }
+        }
+    },
     "comparison_page": {
         "label": "Mise en perspective",
         "title": "Mettre les données en perspective",
@@ -69,5 +271,8 @@
         "section_title": "02 / Lire et interpréter",
         "section_description": "Votre comparaison se construira ici. Sélectionnez les deux indicateurs, puis cliquez sur « Construire la comparaison ».",
         "note": "Maquette sans données : aucune valeur ni conclusion territoriale n'est simulée."
+    },
+    "temp": {
+        "fake_data": "Chiffres fictifs"
     }
 }

@@ -10,8 +10,9 @@
     "return": "Back",
     "open": "Open",
     "bottom_part": {
-      "initiative": "An initiative of PME MTL EST-de-l'Île",
-      "how_to_read_data": "How to read this data"
+      "initiative": "An initiative of PME MTL EST-de-l'Île, with La sphère HEC Montréal.",
+      "how_to_read_data": "How to read this data",
+      "contact": "Contact"
     }
   },
   "home_page": {
@@ -35,16 +36,216 @@
       "explore_by_comparison": "Compare relevant responses across territories."
     }
   },
-   "territories_page": {
-        "explore_east": "EXPLORE THE EAST",
-        "question_title": "Which territory would you like to understand?",
-        "open_portrait": "Open a portrait to identify its key signals, then delve into a theme.",
-        "see_portrait":"See the portrait",
-        "in_turquoise":"In turquoise, the five studied territories.",
-        "explore_by_thematic":"Explore by theme",
-        "compare_territories":"Compare territories"
-
+  "territories_page": {
+    "explore_east": "EXPLORE THE EAST",
+    "question_title": "Which territory would you like to understand?",
+    "open_portrait": "Open a portrait to identify its key signals, then delve into a theme.",
+    "see_portrait": "See the portrait",
+    "in_turquoise": "In turquoise, the five studied territories.",
+    "explore_by_thematic": "Explore by theme",
+    "compare_territories": "Compare territories"
+  },
+  "territory_page": {
+    "intro": {
+      "all_territories": "All territories",
+      "territorial_portrait": "TERRITORIAL PORTRAIT",
+      "territory": "Territory",
+      "essential_signs": "The key signals for your territory, followed by all the data you need to explore further.",
+      "compare_this_territory": "Compare this territory",
+      "change_territory": "Change territory",
+      "theme": "Themes",
+      "territories": "territories",
+      "respondents": "Respondents",
+      "positionning_by_indicator": "Position by indicator",
+      "seven_angles": "Seven ways to explore",
+      "same_question": "Same question, same profile, four gaps in percentage points"
     },
+    "dashboard": {
+      "your_dashboard": "Your dashboard",
+      "description_general": "Each overview presents a specific question, an indicator, and four comparable gaps.",
+      "base": "Base: business owners",
+      "base_2": "valid responses",
+      "explore_all_data": "Explore all the data",
+      "themes": {
+        "territorial_coordination": {
+          "title": "Territorial coordination",
+          "question": "What facilitates business activity and coordination?",
+          "subtitle": "Telecommunications considered adequate",
+          "description_right_of_percentage": "% of responses rated 4–5 to the question about telecommunications",
+          "description_bottom_of_percentage": "Infrastructure · share agreeing (4–5) · 0–100% scale",
+          "bars": {
+            "telecommunications": {
+              "label": "Telecommunications"
+            },
+            "logistics_merchandise_transport": {
+              "label": "Logistics and freight transport"
+            },
+            "public_transport": {
+              "label": "Public transit"
+            }
+          },
+          "description_below_graphs": "Compare specific levers: the three bars represent three distinct questions",
+          "reference_territory": "Reference territory",
+          "base": "Base: business owners"
+        },
+        "cooperation_and_competition": {
+          "title": "Cooperation and competition",
+          "question": "Which stakeholders do businesses cooperate with most?",
+          "subtitle": "Cooperation with local institutional stakeholders",
+          "description_right_of_percentage": "% of responses rated 1–2, indicating cooperation",
+          "bars": {
+            "institutions_same_territory": {
+              "label": "Institutions in the same territory"
+            },
+            "support_accompaniement": {
+              "label": "Support and guidance"
+            },
+            "business_same_sector": {
+              "label": "Businesses in the same sector"
+            }
+          },
+          "bar_description": {
+            "cooperation": "Cooperation",
+            "neutre": "Neutral",
+            "competition": "Competition"
+          },
+          "description_below_graphs": "The same relationship can be cooperative, neutral, or competitive. Read the full description.",
+          "base": "Base: business owners"
+        },
+        "ecological_transition_circular_economy": {
+          "title": "Ecological transition and circular economy",
+          "question": "What are the environmental priorities and practices?",
+          "subtitle": "Responsible purchasing: high implementation",
+          "description_right_of_percentage": "% of responses rated 4–5 on the implementation of responsible purchasing",
+          "bars": {
+            "responsable_purchases_priority": {
+              "label": "Responsible purchasing · high priority"
+            },
+            "responsable_purchases_implementation": {
+              "label": "Responsible purchasing · high implementation"
+            },
+            "energy_water_management": {
+              "label": "Energy and water management"
+            }
+          },
+          "bar_description": {
+            "responsable_purchases_priority": "Priorities · public-sector stakeholders",
+            "responsable_purchases_implementation": "Practices · business owners",
+            "energy_water_management": "Practices · business owners"
+          },
+          "description_below_graphs": "Public-sector stakeholder priorities and business practices: two distinct groups, not to be subtracted from one another.",
+          "base": "Base: business owners"
+        },
+        "attractivity": {
+          "title": "Attractiveness",
+          "question": "How do aspiring entrepreneurs view the East, depending on the territory they are considering?",
+          "subtitle": "Eastern Montreal's logistics considered attractive",
+          "description_right_of_percentage": "% of responses rated 4–5 on Eastern Montreal's logistics",
+          "description_bottom_of_percentage": "Aspiring entrepreneurs considering each territory: agreement (4–5) · 0–100%",
+          "selected": "selected",
+          "description_below_graphs": "Attractiveness refers to Eastern Montreal. The gaps below compare aspiring entrepreneurs' perceptions by the territory they are considering; these groups may overlap.",
+          "base": "Base: aspiring entrepreneurs who indicated a territory they are considering"
+        },
+        "artificial_intelligence": {
+          "title": "Artificial intelligence",
+          "question": "Are organizations preparing for AI?",
+          "subtitle": "Considering AI adoption",
+          "description_right_of_percentage": "% of responses rated 4–5 to “I would consider adopting AI.”",
+          "bars": {
+            "intention": {
+              "label": "Intention"
+            },
+            "resources": {
+              "label": "Resources"
+            }
+          },
+          "bar_description": {
+            "intention": "Considering AI adoption",
+            "resources": "Has resources to create applications"
+          },
+          "consider_using_ai": "Considering AI adoption",
+          "has_resources_create_app": "Has resources to create applications",
+          "same_public": "Same group · two questions · share agreeing (4–5)",
+          "description_below_graphs": "Intention and resources are two distinct responses. They do not measure actual AI usage.",
+          "base": "Base: business owners"
+        },
+        "innovation": {
+          "title": "Innovation",
+          "question": "In which areas have businesses innovated?",
+          "subtitle": "Product innovation over the past 3 years",
+          "description_right_of_percentage": "% answering “Yes” to introducing new or improved products",
+          "bars": {
+            "products": {
+              "label": "Products"
+            },
+            "services": {
+              "label": "Services"
+            },
+            "production": {
+              "label": "Production/service delivery"
+            },
+            "distribution": {
+              "label": "Distribution/logistics"
+            },
+            "marketing": {
+              "label": "Marketing/sales"
+            },
+            "information": {
+              "label": "Information/communications"
+            },
+            "management": {
+              "label": "Management/organization"
+            },
+            "product_development": {
+              "label": "Product development"
+            }
+          },
+          "number_yes": "Share answering “Yes” · each type on a 0–100% scale",
+          "description_below_graphs": "A business may have several forms of innovation. The percentages do not add up to 100%.",
+          "base": "Base: business owners"
+        },
+        "performance": {
+          "title": "Performance",
+          "question": "How do businesses compare themselves with their competitors?",
+          "subtitle": "Perceived growth higher than competitors",
+          "description_right_of_percentage": "% of responses rated 4–5 to the question about growth",
+          "bars": {
+            "growth": {
+              "label": "Growth"
+            },
+            "profitability": {
+              "label": "Profitability"
+            },
+            "share_market": {
+              "label": "Market share"
+            }
+          },
+          "bar_description": {
+            "lower": "Lower",
+            "same": "Same",
+            "higher": "Higher"
+          },
+          "description_below_graphs": "Business leaders compare themselves with their competitors. These perceptions are not an objective economic ranking.",
+          "base": "Base: business owners"
+        }
+      },
+      "territories": {
+        "anjou": "Anjou",
+        "montreal_nord": "Montréal-Nord",
+        "saint_leonard": "Saint-Léonard",
+        "riviere_des_prairies": "Rivière-des-Prairies-Pointe-aux-Trembles",
+        "montreal_est": "Montréal-Est"
+      },
+      "stats": {
+        "gap_with_other_territories": "Gap with other four territories",
+        "minus_reference": "minus each reference for the same indicator",
+        "reference_territory": "Reference territory",
+        "share": "Share",
+        "gap": "Gap",
+        "positive_gap_explanation": "A positive gap indicates a higher share. It does not demonstrate a statistically significant difference."
+      }
+    }
+  },
   "comparison_page": {
     "label": "Putting Data into Perspective",
     "title": "Put Data into Perspective",
@@ -68,5 +269,8 @@
     "section_title": "02 / Read and interpret",
     "section_description": "Your comparison will appear here. Select the two indicators, then click « Build comparison ».",
     "note": "Mockup without data: no values or territorial conclusions are simulated."
+  },
+  "temp": {
+    "fake_data": "Fake data"
   }
 }
