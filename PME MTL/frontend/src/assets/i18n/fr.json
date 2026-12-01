@@ -10,7 +10,7 @@
         "return": "Retour",
         "open": "Ouvrir",
         "bottom_part": {
-            "initiative": "Une initiative de PME MTL EST-de-l'Île",
+            "initiative": "Une initiative de PME MTL EST-de-l'Île, avec La Sphère HEC Montréal.",
             "how_to_read_data": "Comment lire ces données",
             "contact": "Contact"
         }
@@ -103,9 +103,12 @@
                             "label": "Entreprises du même secteur"
                         }
                     },
-                    "cooperation": "Coopération",
-                    "neutre": "Neutre",
-                    "competition": "Concurrence",
+                    "bar_description": {
+                        "cooperation": "Coopération",
+                        "neutre": "Neutre",
+                        "competition": "Concurrence"
+                    },
+                 
                     "description_below_graphs": "Une même relation peut être coopérative, neutre ou concurrentielle. Lire toute la description.",
                     "base": "Base: propriétaires d'entreprise"
                 },
@@ -121,10 +124,16 @@
                         },
                         "responsable_purchases_implementation": {
                             "label": "Achats responsables · mise en œuvre élevée"
+                        },
+                        "energy_water_management": {
+                            "label": "Gestion de l'énergie et de l'eau"
                         }
                     },
-                    "practices_business_owners": "PRATIQUES · propriétaires d'entreprise",
-                    "energy_water_management": "Gestion de l'énergie et de l'eau",
+                    "bar_description": {
+                        "responsable_purchases_priority": "PRIORITÉS · acteurs publics",
+                        "responsable_purchases_implementation": "PRATIQUES · propriétaires d'entreprise",
+                        "energy_water_management": "PRATIQUES · propriétaires d'entreprise"
+                    },
                     "description_below_graphs": "Priorités des acteurs publics et pratiques des entreprises: deux publics distincts, sans soustraction entre eux.",
                     "base": "Base: propriétaires d'entreprise"
                 },
@@ -150,6 +159,10 @@
                         "resources": {
                             "label": "Ressources"
                         }
+                    },
+                    "bar_description": {
+                        "intention": "Envisager d'adopter l'IA",
+                        "resources": "Dispose de ressources pour créer des applications"
                     },
                     "consider_using_ai": "Envisager d'adopter l'IA",
                     "has_resources_create_app": "Dispose de ressources pour créer des applications",
@@ -208,9 +221,11 @@
                             "label": "Part de marché"
                         }
                     },
-                    "lower": "Inférieure",
-                    "same": "Semblable",
-                    "higher": "Supérieure",
+                    "bar_description": {
+                        "lower": "Inférieure",
+                        "same": "Semblable",
+                        "higher": "Supérieure"
+                    },
                     "description_below_graphs": "Les dirigeants se comparents à leurs concurrents. Ces perceptions ne constituent pas un classement économique objectif.",
                     "base": "Base: propriétaires d'entreprise"
                 }
@@ -256,5 +271,8 @@
         "section_title": "02 / Lire et interpréter",
         "section_description": "Votre comparaison se construira ici. Sélectionnez les deux indicateurs, puis cliquez sur « Construire la comparaison ».",
         "note": "Maquette sans données : aucune valeur ni conclusion territoriale n'est simulée."
+    },
+    "temp": {
+        "fake_data": "Chiffres fictifs"
     }
 }

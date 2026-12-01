@@ -5,14 +5,17 @@
         <span aria-hidden="true">←</span>
         {{ 'territory_page.intro.all_territories' | transloco }}
       </a>
-      <span class="territory-intro__badge">
-        {{ 'territory_page.intro.territorial_portrait' | transloco }}
-      </span>
+      <div class="territory-intro__badges">
+        <span class="territory-intro__badge">
+          {{ 'territory_page.intro.territorial_portrait' | transloco }}
+        </span>
+        <p class="territory-page__notice">{{ 'temp.fake_data' | transloco }}</p>
+      </div>
     </div>
 
     @if (territoryId) {
       <h1 id="territory-title">
-        {{ ('territory_page.dashboard.territories.' + territoryId) | transloco }}
+        {{ 'territory_page.dashboard.territories.' + territoryId | transloco }}
       </h1>
     }
     <p class="territory-intro__description">
@@ -46,9 +49,13 @@
         </h2>
         <p class="territory-stat__value territory-stat__value--territories">
           <span class="territory-stat__number">4</span>
-          <span class="territory-stat__unit">{{ 'territory_page.intro.territories' | transloco }}</span>
+          <span class="territory-stat__unit">{{
+            'territory_page.intro.territories' | transloco
+          }}</span>
         </p>
-        <p class="territory-stat__caption">{{ 'territory_page.intro.same_question' | transloco }}</p>
+        <p class="territory-stat__caption">
+          {{ 'territory_page.intro.same_question' | transloco }}
+        </p>
       </article>
     </div>
   </section>
@@ -63,22 +70,28 @@
 
     @if (territoryId) {
       <div class="territory-dashboard__themes">
-        @for (dashboardTheme of dashboardThemes(); track dashboardTheme.theme.id; let last = $last) {
+        @for (
+          dashboardTheme of dashboardThemes();
+          track dashboardTheme.theme.id;
+          let last = $last
+        ) {
           <article
             class="territory-dashboard__theme"
-            [class.territory-dashboard__theme--wide]="last"
+            [class.territory-dashboard__theme--wide]="
+              last || dashboardTheme.charts.length === 8
+            "
           >
             <header class="territory-dashboard__theme-heading">
               <h3 [id]="'territory-theme-title-' + dashboardTheme.theme.id">
                 {{ dashboardTheme.theme.number }} /
                 {{
-                  ('territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.title')
+                  'territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.title'
                     | transloco
                 }}
               </h3>
               <p>
                 {{
-                  ('territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.question')
+                  'territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.question'
                     | transloco
                 }}
               </p>
@@ -88,7 +101,7 @@
               <section class="territory-dashboard__metric">
                 <p class="territory-dashboard__subtitle">
                   {{
-                    ('territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.subtitle')
+                    'territory_page.dashboard.themes.' + dashboardTheme.theme.id + '.subtitle'
                       | transloco
                   }}
                 </p>
@@ -96,24 +109,111 @@
                   <strong>{{ dashboardTheme.values.mainPercentage }}%</strong>
                   <p>
                     {{
-                      ('territory_page.dashboard.themes.' +
+                      'territory_page.dashboard.themes.' +
                         dashboardTheme.theme.id +
-                        '.description_right_of_percentage')
-                        | transloco
+                        '.description_right_of_percentage' | transloco
                     }}
                   </p>
                 </div>
                 @if (dashboardTheme.theme.hasPercentageBottomDescription) {
                   <p class="territory-dashboard__percentage-note">
                     {{
-                      ('territory_page.dashboard.themes.' +
+                      'territory_page.dashboard.themes.' +
                         dashboardTheme.theme.id +
-                        '.description_bottom_of_percentage')
-                        | transloco
+                        '.description_bottom_of_percentage' | transloco
                     }}
                   </p>
                 }
               </section>
+
+              <div
+                class="territory-dashboard__charts"
+                [class.territory-dashboard__charts--two]="dashboardTheme.charts.length === 2"
+                [class.territory-dashboard__charts--eight]="dashboardTheme.charts.length === 8"
+              >
+                @for (chart of dashboardTheme.charts; track chart.id) {
+                  <article class="territory-dashboard__chart">
+                    @if (chart.descriptionKey && chart.descriptionPosition === 'top') {
+                      <p class="territory-dashboard__chart-description">
+                        {{ chart.descriptionKey | transloco }}
+                      </p>
+                    }
+                    <div class="territory-dashboard__chart-heading">
+                      <h4 class="territory-dashboard__chart-title">
+                        {{ chart.labelKey | transloco }}
+                      </h4>
+                      @if (chart.chartType !== 'bar_stacked') {
+                        <strong class="territory-dashboard__bar-value">{{ chart.value }}%</strong>
+                      }
+                    </div>
+                    @if (chart.descriptionKey && chart.descriptionPosition === 'middle') {
+                      <p class="territory-dashboard__chart-description">
+                        {{ chart.descriptionKey | transloco }}
+                      </p>
+                    }
+
+                    <div class="territory-dashboard__bar-row">
+                      <div
+                        class="territory-dashboard__bar-track"
+                        [class.territory-dashboard__bar-track--lollipop]="
+                          chart.chartType === 'lollipop'
+                        "
+                        aria-hidden="true"
+                      >
+                        @if (chart.chartType === 'bar_stacked') {
+                          @for (segment of chart.segments; track segment.key; let last = $last) {
+                            <span
+                              class="territory-dashboard__bar-segment"
+                              [class.territory-dashboard__bar-segment--turquoise]="
+                                segment.colorIndex === 0
+                              "
+                              [class.territory-dashboard__bar-segment--white]="
+                                segment.colorIndex === 1
+                              "
+                              [class.territory-dashboard__bar-segment--gray]="
+                                segment.colorIndex >= 2
+                              "
+                              [class.territory-dashboard__bar-segment--last]="last"
+                              [style.width.%]="segment.width"
+                            ></span>
+                          }
+                        } @else if (chart.chartType === 'bar') {
+                          <span
+                            class="territory-dashboard__bar-fill"
+                            [class.territory-dashboard__bar-fill--primary]="chart.color === 'primary'"
+                            [class.territory-dashboard__bar-fill--secondary]="
+                              chart.color === 'secondary'
+                            "
+                            [style.width.%]="chart.width"
+                          ></span>
+                        } @else {
+                          <span
+                            class="territory-dashboard__lollipop-marker"
+                            [class.territory-dashboard__lollipop-marker--primary]="
+                              chart.color === 'primary'
+                            "
+                            [class.territory-dashboard__lollipop-marker--secondary]="
+                              chart.color === 'secondary'
+                            "
+                            [style.left.%]="chart.width"
+                          ></span>
+                        }
+                      </div>
+                    </div>
+
+                    @if (chart.descriptionPosition === 'bottom' && chart.segments.length > 0) {
+                      <p class="territory-dashboard__chart-bottom-description">
+                        @for (segment of chart.segments; track segment.key; let last = $last) {
+                          <span>{{ segment.labelKey | transloco }} {{ segment.percentage }}%</span>
+                          @if (!last) {
+                            <span aria-hidden="true">-</span>
+                          }
+                        }
+                      </p>
+                    }
+                  </article>
+                }
+              </div>
 
               <section
                 class="territory-dashboard__comparison"
@@ -123,7 +223,7 @@
                   {{ 'territory_page.dashboard.stats.gap_with_other_territories' | transloco }}
                 </h4>
                 <p class="territory-dashboard__comparison-description">
-                  {{ ('territory_page.dashboard.territories.' + territoryId) | transloco }}
+                  {{ 'territory_page.dashboard.territories.' + territoryId | transloco }}
                   {{ 'territory_page.dashboard.stats.minus_reference' | transloco }}
                 </p>
 
@@ -141,7 +241,9 @@
                     @for (stat of dashboardTheme.comparisonStats; track stat.territoryId) {
                       <tr>
                         <th scope="row">
-                          {{ ('territory_page.dashboard.territories.' + stat.territoryId) | transloco }}
+                          {{
+                            'territory_page.dashboard.territories.' + stat.territoryId | transloco
+                          }}
                         </th>
                         <td>{{ stat.share }}%</td>
                         <td class="territory-dashboard__gap-value">
@@ -166,5 +268,4 @@
       </div>
     }
   </section>
-
 </main>

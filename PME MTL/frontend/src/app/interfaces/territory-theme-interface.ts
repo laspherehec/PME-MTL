@@ -1,5 +1,6 @@
 export type ChartType = 'bar_stacked' | 'bar' | 'lollipop';
 export type BarDescriptionPosition = 'top' | 'bottom' | 'middle' | 'none';
+export type BarValue = number | Record<string, number>; // either a number or an object with multiple values for the same bar (ex: cooperation, neutral, competition)
 export const TERRITORY_IDS = [
   'anjou',
   'montreal_nord',
@@ -43,6 +44,6 @@ export interface TerritoryStat {
 export interface ThemeValues {
   mainPercentage: number;
   sampleSize: number;
-  bars: Record<string, number>;
+  bars: Record<string, BarValue>;
   stats: Partial<Record<TerritoryId, TerritoryStat>>;
 }

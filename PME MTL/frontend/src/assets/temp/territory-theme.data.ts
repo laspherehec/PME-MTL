@@ -168,9 +168,9 @@ export const themeValues: Record<TerritoryId, Record<string, ThemeValues>> = {
       mainPercentage: 57,
       sampleSize: 480,
       bars: {
-        institutions_same_territory: 57,
-        support_accompaniement: 49,
-        business_same_sector: 53,
+        institutions_same_territory: { cooperation: 57, neutrality: 30, competition: 13 },
+        support_accompaniement: { cooperation: 57, neutrality: 30, competition: 13 },
+        business_same_sector: { cooperation: 57, neutrality: 30, competition: 13 },
       },
       stats: {
         montreal_nord: { share: 52, gap: -5 },
@@ -208,7 +208,11 @@ export const themeValues: Record<TerritoryId, Record<string, ThemeValues>> = {
     performance: {
       mainPercentage: 54,
       sampleSize: 480,
-      bars: { growth: 54, profitability: 47, share_market: 41 },
+      bars: {
+        growth: { lower: 57, same: 30, higher: 13 },
+        profitability: { lower: 57, same: 30, higher: 13 },
+        share_market: { lower: 57, same: 30, higher: 13 },
+      },
       stats: {
         montreal_nord: { share: 50, gap: -4 },
         saint_leonard: { share: 52, gap: -2 },
@@ -264,9 +268,9 @@ export const themeValues: Record<TerritoryId, Record<string, ThemeValues>> = {
       mainPercentage: 52,
       sampleSize: 510,
       bars: {
-        institutions_same_territory: 52,
-        support_accompaniement: 46,
-        business_same_sector: 49,
+        institutions_same_territory: { cooperation: 57, neutrality: 30, competition: 13 },
+        support_accompaniement: { cooperation: 57, neutrality: 30, competition: 13 },
+        business_same_sector: { cooperation: 57, neutrality: 30, competition: 13 },
       },
       stats: {
         anjou: { share: 57, gap: 5 },
@@ -304,7 +308,11 @@ export const themeValues: Record<TerritoryId, Record<string, ThemeValues>> = {
     performance: {
       mainPercentage: 50,
       sampleSize: 510,
-      bars: { growth: 50, profitability: 44, share_market: 38 },
+      bars: {
+        growth: { lower: 57, same: 30, higher: 13 },
+        profitability: { lower: 57, same: 30, higher: 13 },
+        share_market: { lower: 57, same: 30, higher: 13 },
+      },
       stats: {
         anjou: { share: 54, gap: 4 },
         saint_leonard: { share: 52, gap: 2 },
@@ -360,9 +368,9 @@ export const themeValues: Record<TerritoryId, Record<string, ThemeValues>> = {
       mainPercentage: 55,
       sampleSize: 465,
       bars: {
-        institutions_same_territory: 55,
-        support_accompaniement: 48,
-        business_same_sector: 51,
+        institutions_same_territory: { cooperation: 57, neutrality: 30, competition: 13 },
+        support_accompaniement: { cooperation: 57, neutrality: 30, competition: 13 },
+        business_same_sector: { cooperation: 57, neutrality: 30, competition: 13 },
       },
       stats: {
         anjou: { share: 57, gap: 2 },
@@ -400,7 +408,11 @@ export const themeValues: Record<TerritoryId, Record<string, ThemeValues>> = {
     performance: {
       mainPercentage: 52,
       sampleSize: 465,
-      bars: { growth: 52, profitability: 46, share_market: 40 },
+      bars: {
+        growth: { lower: 57, same: 30, higher: 13 },
+        profitability: { lower: 57, same: 30, higher: 13 },
+        share_market: { lower: 57, same: 30, higher: 13 },
+      },
       stats: {
         anjou: { share: 54, gap: 2 },
         montreal_nord: { share: 50, gap: -2 },
@@ -456,9 +468,9 @@ export const themeValues: Record<TerritoryId, Record<string, ThemeValues>> = {
       mainPercentage: 51,
       sampleSize: 445,
       bars: {
-        institutions_same_territory: 51,
-        support_accompaniement: 45,
-        business_same_sector: 48,
+        institutions_same_territory: { cooperation: 57, neutrality: 30, competition: 13 },
+        support_accompaniement: { cooperation: 57, neutrality: 30, competition: 13 },
+        business_same_sector: { cooperation: 57, neutrality: 30, competition: 13 },
       },
       stats: {
         anjou: { share: 57, gap: 6 },
@@ -496,7 +508,11 @@ export const themeValues: Record<TerritoryId, Record<string, ThemeValues>> = {
     performance: {
       mainPercentage: 49,
       sampleSize: 445,
-      bars: { growth: 49, profitability: 43, share_market: 37 },
+      bars: {
+        growth: { lower: 57, same: 30, higher: 13 },
+        profitability: { lower: 57, same: 30, higher: 13 },
+        share_market: { lower: 57, same: 30, higher: 13 },
+      },
       stats: {
         anjou: { share: 54, gap: 5 },
         montreal_nord: { share: 50, gap: 1 },
@@ -552,9 +568,9 @@ export const themeValues: Record<TerritoryId, Record<string, ThemeValues>> = {
       mainPercentage: 53,
       sampleSize: 430,
       bars: {
-        institutions_same_territory: 53,
-        support_accompaniement: 47,
-        business_same_sector: 50,
+        institutions_same_territory: { cooperation: 57, neutrality: 30, competition: 13 },
+        support_accompaniement: { cooperation: 57, neutrality: 30, competition: 13 },
+        business_same_sector: { cooperation: 57, neutrality: 30, competition: 13 },
       },
       stats: {
         anjou: { share: 57, gap: 4 },
@@ -592,7 +608,11 @@ export const themeValues: Record<TerritoryId, Record<string, ThemeValues>> = {
     performance: {
       mainPercentage: 51,
       sampleSize: 430,
-      bars: { growth: 51, profitability: 45, share_market: 39 },
+      bars: {
+        growth: { lower: 57, same: 30, higher: 13 },
+        profitability: { lower: 57, same: 30, higher: 13 },
+        share_market: { lower: 57, same: 30, higher: 13 },
+      },
       stats: {
         anjou: { share: 54, gap: 3 },
         montreal_nord: { share: 50, gap: -1 },

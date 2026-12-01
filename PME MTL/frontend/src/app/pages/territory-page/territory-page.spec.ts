@@ -42,4 +42,18 @@ describe('TerritoryPage', () => {
     expect(themes[0]?.values.mainPercentage).toBe(64);
     expect(themes[0]?.comparisonStats).toHaveLength(4);
   });
+
+  it('creates chart rows and normalizes stacked chart segments', () => {
+    const themes = component.dashboardThemes();
+    const cooperation = themes.find(
+      (theme) => theme.theme.id === 'cooperation_and_competition',
+    );
+    const performance = themes.find((theme) => theme.theme.id === 'performance');
+
+    expect(themes.map((theme) => theme.charts.length)).toEqual([3, 3, 3, 5, 2, 8, 3]);
+    expect(cooperation?.charts[0]?.segments.map((segment) => segment.percentage)).toEqual([
+      57, 30, 13,
+    ]);
+    expect(performance?.charts[0]?.value).toBe(100);
+  });
 });
