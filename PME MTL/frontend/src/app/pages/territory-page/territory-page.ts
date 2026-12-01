@@ -1,6 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { BaseChartDirective } from 'ng2-charts';
+import type { ChartData, ChartOptions, Plugin } from 'chart.js';
 import { themeStructures, themeValues } from '../../../assets/temp/territory-theme.data';
 import {
   type BarColor,
@@ -30,9 +32,39 @@ interface DashboardBar {
   descriptionKey: string | null;
   descriptionPosition: BarDescriptionPosition;
   value: number;
-  width: number;
   segments: DashboardBarSegment[];
+  chartData: ChartData<'bar'>;
+  chartOptions: ChartOptions<'bar'>;
+  chartPlugins: Plugin<'bar'>[];
 }
+
+const lollipopMarkerPlugin: Plugin<'bar'> = {
+  id: 'territory-lollipop-marker',
+  afterDatasetsDraw(chart) {
+    const dataValue = chart.data.datasets[0]?.data[0];
+    const bar = chart.getDatasetMeta(0).data[0];
+    const x = typeof dataValue === 'number' ? chart.scales['x']?.getPixelForValue(dataValue) : null;
+    if (!bar || x == null) {
+      return;
+    }
+
+    const backgroundColor = chart.data.datasets[0]?.backgroundColor;
+    const color = typeof backgroundColor === 'string' ? backgroundColor : '#62e2df';
+    const y = bar.getProps(['y'], true)['y'];
+    if (y == null) {
+      return;
+    }
+
+    chart.ctx.save();
+    chart.ctx.beginPath();
+    chart.ctx.arc(x, y, 5, 0, Math.PI * 2);
+    chart.ctx.fillStyle = color;
+    chart.ctx.fill();
+    chart.ctx.restore();
+  },
+};
+
+const chartTrackColor = 'rgb(255 255 255 / 24%)';
 
 function createDashboardBars(
   theme: ThemeStructure,
@@ -90,6 +122,69 @@ function createDashboardBars(
         theme.barDescriptionPosition === 'top' || theme.barDescriptionPosition === 'middle'
           ? `${themeKey}.bar_description.${barId}`
           : null;
+      const width = Math.min(100, Math.max(0, total));
+      const color = group.color === 'primary' ? '#62e2df' : '#add8e6';
+      const chartData: ChartData<'bar'> = {
+        labels: [barId],
+        datasets:
+          theme.chartType === 'bar_stacked'
+            ? segments.map((segment) => ({
+                data: [segment.width],
+                backgroundColor:
+                  segment.colorIndex === 0
+                    ? '#62e2df'
+                    : segment.colorIndex === 1
+                      ? '#ffffff'
+                      : '#9aa8b5',
+                stack: 'territory',
+                barThickness: 14,
+              }))
+            : [
+                {
+                  data: [width],
+                  backgroundColor: color,
+                  stack: 'territory',
+                  barThickness: theme.chartType === 'lollipop' ? 2 : 14,
+                  borderRadius: 999,
+                },
+                {
+                  data: [100 - width],
+                  backgroundColor: chartTrackColor,
+                  stack: 'territory',
+                  barThickness: theme.chartType === 'lollipop' ? 2 : 14,
+                  borderRadius: 999,
+                },
+              ],
+      };
+      const chartOptions: ChartOptions<'bar'> = {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false },
+        },
+        scales: {
+          x: {
+            display: false,
+            min: 0,
+            max: 100,
+            stacked: true,
+            grid: { display: false },
+            border: { display: false },
+          },
+          y: {
+            display: false,
+            stacked: true,
+            grid: { display: false },
+            border: { display: false },
+          },
+        },
+        layout: {
+          padding: { left: 0, right: 0, top: 2, bottom: 2 },
+        },
+      };
 
       return {
         id: barId,
@@ -107,15 +202,17 @@ function createDashboardBars(
               ? 100
               : 0
             : Math.round(total),
-        width: Math.min(100, Math.max(0, total)),
         segments,
+        chartData,
+        chartOptions,
+        chartPlugins: theme.chartType === 'lollipop' ? [lollipopMarkerPlugin] : [],
       };
     });
   });
 }
 
 @Component({
-  imports: [RouterLink, TranslocoPipe],
+  imports: [BaseChartDirective, RouterLink, TranslocoPipe],
   selector: 'app-territory-page',
   styleUrl: './territory-page.css',
   templateUrl: './territory-page.html',

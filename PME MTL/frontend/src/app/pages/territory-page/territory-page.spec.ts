@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { TerritoryPage } from './territory-page';
 
 describe('TerritoryPage', () => {
@@ -10,6 +11,7 @@ describe('TerritoryPage', () => {
     await TestBed.configureTestingModule({
       imports: [TerritoryPage],
       providers: [
+        provideCharts(withDefaultRegisterables()),
         provideRouter([]),
         {
           provide: ActivatedRoute,
@@ -45,6 +47,7 @@ describe('TerritoryPage', () => {
 
   it('creates chart rows and normalizes stacked chart segments', () => {
     const themes = component.dashboardThemes();
+    const coordination = themes.find((theme) => theme.theme.id === 'territorial_coordination');
     const cooperation = themes.find(
       (theme) => theme.theme.id === 'cooperation_and_competition',
     );
@@ -54,6 +57,14 @@ describe('TerritoryPage', () => {
     expect(cooperation?.charts[0]?.segments.map((segment) => segment.percentage)).toEqual([
       57, 30, 13,
     ]);
+    expect(
+      cooperation?.charts[0]?.chartData.datasets.map((dataset) => dataset.backgroundColor),
+    ).toEqual(['#62e2df', '#ffffff', '#9aa8b5']);
+    expect(cooperation?.charts[0]?.chartOptions.indexAxis).toBe('y');
+    expect(coordination?.charts[0]?.chartData.datasets).toHaveLength(2);
+    expect(coordination?.charts[0]?.chartData.datasets[1]?.backgroundColor).toBe(
+      'rgb(255 255 255 / 24%)',
+    );
     expect(performance?.charts[0]?.value).toBe(100);
   });
 });

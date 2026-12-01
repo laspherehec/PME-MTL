@@ -178,7 +178,6 @@
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border: 1px solid rgb(255 255 255 / 35%);
   border-radius: 0.75rem;
-  background-color: rgb(255 255 255 / 3%);
 }
 
 .territory-dashboard__theme--wide {
@@ -229,7 +228,6 @@
   margin-top: 1.5rem;
   padding: 1.5rem;
   border-radius: 0.5rem;
-  background-color: #052f56;
 }
 
 .territory-dashboard__metric {
@@ -314,77 +312,16 @@
   font-weight: 600;
 }
 
-.territory-dashboard__bar-row {
-  width: 100%;
-}
-
-.territory-dashboard__bar-track {
-  display: flex;
-  width: 100%;
-  height: 0.8rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background-color: rgb(255 255 255 / 18%);
-}
-
-.territory-dashboard__bar-segment,
-.territory-dashboard__bar-fill {
-  display: block;
-  height: 100%;
-}
-
-.territory-dashboard__bar-segment--turquoise,
-.territory-dashboard__bar-fill--primary {
-  background-color: #62e2df;
-}
-
-.territory-dashboard__bar-segment--white {
-  background-color: #fff;
-}
-
-.territory-dashboard__bar-segment--gray {
-  background-color: #9aa8b5;
-}
-
-.territory-dashboard__bar-fill--secondary {
-  background-color: #add8e6;
-}
-
-.territory-dashboard__bar-track--lollipop {
+.territory-dashboard__chart-plot {
   position: relative;
-  height: 1.25rem;
-  overflow: visible;
-  border-radius: 0;
-  background: transparent;
+  height: 2rem;
+  width: 100%;
 }
 
-.territory-dashboard__bar-track--lollipop::before {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background-color: rgb(255 255 255 / 30%);
-  content: '';
-  transform: translateY(-50%);
-}
-
-.territory-dashboard__lollipop-marker {
-  position: absolute;
-  top: 50%;
-  width: 0.85rem;
-  height: 0.85rem;
-  border: 2px solid #052f56;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.territory-dashboard__lollipop-marker--primary {
-  background-color: #62e2df;
-}
-
-.territory-dashboard__lollipop-marker--secondary {
-  background-color: #add8e6;
+.territory-dashboard__chart-plot canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .territory-dashboard__bar-value {
@@ -392,6 +329,10 @@
   color: #fff;
   font-size: 0.9rem;
   text-align: right;
+}
+
+.territory-dashboard__bar-value--primary {
+  color: #62e2df;
 }
 
 .territory-dashboard__chart-bottom-description {
