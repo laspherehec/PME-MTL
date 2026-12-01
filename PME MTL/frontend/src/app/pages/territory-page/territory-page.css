@@ -422,8 +422,16 @@
   line-height: 1.4;
 }
 
+.territory-dashboard__charts-description {
+  margin: 0.75rem 0 0;
+  color: #add8e6;
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.25;
+}
+
 .territory-dashboard__comparison {
-  margin-top: 2rem;
+  margin-top: 1rem;
   padding: 1.5rem;
   border-radius: 0.5rem;
   background-color: rgb(255 255 255 / 3%);
