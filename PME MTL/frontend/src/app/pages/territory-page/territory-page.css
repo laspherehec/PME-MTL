@@ -225,9 +225,10 @@
 }
 
 .territory-dashboard__details {
-  margin-top: 1.5rem;
+  margin-top: 0rem;
   padding: 1.5rem;
   border-radius: 0.5rem;
+  background-color: #052f56;
 }
 
 .territory-dashboard__metric {
@@ -273,7 +274,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  margin-top: 1.5rem;
+  margin-top: 3rem;
 }
 
 .territory-dashboard__charts--two {
