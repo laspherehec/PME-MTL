@@ -193,7 +193,7 @@ function createDashboardBars(
         color: group.color,
         labelKey:
           theme.barLabelSource === 'territories'
-            ? `territory_page.dashboard.territories.${barId}`
+            ? `commun.territories.${barId}`
             : `${themeKey}.bars.${barId}.label`,
         descriptionKey,
         descriptionPosition: theme.barDescriptionPosition,

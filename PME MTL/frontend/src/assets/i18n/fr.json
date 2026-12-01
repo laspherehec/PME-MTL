@@ -7,6 +7,13 @@
             "methodology": "Méthode",
             "east_perspective": "L'EST EN PERSPECTIVE"
         },
+        "territories": {
+            "anjou": "Anjou",
+            "montreal_nord": "Montréal-Nord",
+            "saint_leonard": "Saint-Léonard",
+            "riviere_des_prairies": "Rivière-des-Prairies-Pointe-aux-Trembles",
+            "montreal_est": "Montréal-Est"
+        },
         "return": "Retour",
         "open": "Ouvrir",
         "bottom_part": {
@@ -230,13 +237,6 @@
                     "base": "Base: propriétaires d'entreprise"
                 }
             },
-            "territories": {
-                "anjou": "Anjou",
-                "montreal_nord": "Montréal-Nord",
-                "saint_leonard": "Saint-Léonard",
-                "riviere_des_prairies": "Rivière-des-Prairies-Pointe-aux-Trembles",
-                "montreal_est": "Montréal-Est"
-            },
             "stats": {
                 "gap_with_other_territories": "Écarts avec les quatre autres territoires",
                 "minus_reference": "moins chaque référence pour le même indicateur",
@@ -274,5 +274,28 @@
     },
     "temp": {
         "fake_data": "Chiffres fictifs"
+    },
+    "themes_page":{
+        "choose_territory_page":{
+            "choose":"CHOISIR",
+            "explore":"EXPLORER",
+            "theme":"Thématique",
+            "choose_territory":"Choisir un territoire",
+            "select_territory":"Sélectionnez un territoire pour ouvrir son tableau de bord",
+            "territorial_lecture":"Une lecture territoriale",
+            "data_appears_after_selection":"Les données apparaissent après votre sélection.",
+            "one_active_territory":"Un seul territoire peut êtreactif. Aucun résultat agrégé pour l'ensemble de l'Est n'est affiché.",
+            "choose_territory_sub_question":"Choisissez le territoire dont vous souhaitez consulter les réponses. Vous pourrez en changer à tout moment depuis le tableau de bord.",
+            "exploration_begins":"Votre exploration commence ici",
+            "use_button":"Utilisez l'un des cinq boutons de territoire ci-dessus.",
+            "no_data_before_selection":"Aucune donnée affichée avant la sélection.",
+            "territorial_coordination":"Quels levier activer pour mieux travailler et entreprendre ici?",
+            "cooperation_and_competition":"Avec quels acteurs renforcer les liens du territoire?",
+            "ecological_transition_circular_economy":"Quelles priorités et quels leviers pour accélérer la transition?",
+            "attractivity":"Qu'est-ce qui peut favoriser une implantation sur ce territoire?",
+            "artificial_intelligence":"Quelles conditions réunir pour passer de l'intérêt à l'usage de l'IA?",
+            "innovation":"Où les entreprises innovent-elles et avec quels retours perçus?",
+            "performance":"Où les entreprises se situent-elles face à leurs concurrents?"
+        }
     }
 }

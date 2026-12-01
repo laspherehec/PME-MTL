@@ -15,7 +15,7 @@
 
     @if (territoryId) {
       <h1 id="territory-title">
-        {{ 'territory_page.dashboard.territories.' + territoryId | transloco }}
+        {{ 'commun.territories.' + territoryId | transloco }}
       </h1>
     }
     <p class="territory-intro__description">
@@ -227,7 +227,7 @@
                   {{ 'territory_page.dashboard.stats.gap_with_other_territories' | transloco }}
                 </h4>
                 <p class="territory-dashboard__comparison-description">
-                  {{ 'territory_page.dashboard.territories.' + territoryId | transloco }}
+                  {{ 'commun.territories.' + territoryId | transloco }}
                   {{ 'territory_page.dashboard.stats.minus_reference' | transloco }}
                 </p>
 
@@ -246,7 +246,7 @@
                       <tr>
                         <th scope="row">
                           {{
-                            'territory_page.dashboard.territories.' + stat.territoryId | transloco
+                            'commun.territories.' + stat.territoryId | transloco
                           }}
                         </th>
                         <td>{{ stat.share }}%</td>

@@ -7,6 +7,13 @@
       "methodology": "Method",
       "east_perspective": "THE EAST IN PERSPECTIVE"
     },
+    "territories": {
+      "anjou": "Anjou",
+      "montreal_nord": "Montréal-Nord",
+      "saint_leonard": "Saint-Léonard",
+      "riviere_des_prairies": "Rivière-des-Prairies-Pointe-aux-Trembles",
+      "montreal_est": "Montréal-Est"
+    },
     "return": "Back",
     "open": "Open",
     "bottom_part": {
@@ -229,13 +236,6 @@
           "base": "Base: business owners"
         }
       },
-      "territories": {
-        "anjou": "Anjou",
-        "montreal_nord": "Montréal-Nord",
-        "saint_leonard": "Saint-Léonard",
-        "riviere_des_prairies": "Rivière-des-Prairies-Pointe-aux-Trembles",
-        "montreal_est": "Montréal-Est"
-      },
       "stats": {
         "gap_with_other_territories": "Gap with other four territories",
         "minus_reference": "minus each reference for the same indicator",
@@ -272,5 +272,28 @@
   },
   "temp": {
     "fake_data": "Fake data"
+  },
+  "themes_page": {
+    "choose_territory_page": {
+      "choose": "CHOOSE",
+      "explore": "EXPLORE",
+      "theme": "Theme",
+      "choose_territory": "Choose a Territory",
+      "select_territory": "Select a territory to open its dashboard",
+      "territorial_lecture": "A territorial reading",
+      "data_appears_after_selection": "Data appears after your selection.",
+      "one_active_territory": "Only one territory can be active at a time. No aggregated results for the entire East are displayed.",
+      "choose_territory_sub_question": "Choose the territory for which you want to view responses. You can change this at any time from the dashboard.",
+      "exploration_begins": "Your exploration begins here",
+      "use_button": "Use one of the five territory buttons above.",
+      "no_data_before_selection": "No data displayed before selection.",
+      "territorial_coordination": "What levers to activate for better work and entrepreneurship here?",
+      "cooperation_and_competition": "With which actors to strengthen the links of the territory?",
+      "ecological_transition_circular_economy": "What priorities and levers to accelerate the transition?",
+      "attractivity": "What can favor a establishment on this territory?",
+      "artificial_intelligence": "What conditions to gather to move from interest to usage of AI?",
+      "innovation": "Where do companies innovate and with which perceived returns?",
+      "performance": "Where do companies position themselves relative to their competitors?"
+    }
   }
 }

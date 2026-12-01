@@ -1,0 +1,47 @@
+@if (themeId) {
+  <main class="theme-no-territory-page">
+    <header class="theme-no-territory-page__header">
+      <p class="theme-no-territory-page__theme-label">
+        {{ 'themes_page.choose_territory_page.theme' | transloco }} {{ themeNumber }} /
+        {{ themeNameKey | transloco }}
+      </p>
+      <h1>{{ themeNameKey | transloco }}</h1>
+    </header>
+
+    <div class="theme-no-territory-page__territories">
+      @for (territoryId of territoryIds; track territoryId) {
+        <button type="button" disabled>
+          {{ 'commun.territories.' + territoryId | transloco }}
+        </button>
+      }
+    </div>
+
+    <section class="theme-no-territory-page__toolbar">
+      <div class="theme-no-territory-page__progress">
+        <span>{{ 'themes_page.choose_territory_page.choose' | transloco }}</span>
+        <span aria-hidden="true">→</span>
+        <span>{{ 'themes_page.choose_territory_page.explore' | transloco }}</span>
+      </div>
+      <p>{{ 'themes_page.choose_territory_page.select_territory' | transloco }}</p>
+    </section>
+
+    <div class="theme-no-territory-page__panels">
+      <section class="theme-no-territory-page__theme-prompt">
+        <h2>{{ themeQuestionKey | transloco }}</h2>
+        <p>{{ 'themes_page.choose_territory_page.choose_territory_sub_question' | transloco }}</p>
+      </section>
+
+      <aside class="theme-no-territory-page__lecture">
+        <h2>{{ 'themes_page.choose_territory_page.territorial_lecture' | transloco }}</h2>
+        <p>{{ 'themes_page.choose_territory_page.data_appears_after_selection' | transloco }}</p>
+        <p>{{ 'themes_page.choose_territory_page.one_active_territory' | transloco }}</p>
+      </aside>
+    </div>
+
+    <section class="theme-no-territory-page__exploration">
+      <h2>{{ 'themes_page.choose_territory_page.exploration_begins' | transloco }}</h2>
+      <p>{{ 'themes_page.choose_territory_page.use_button' | transloco }}</p>
+      <p>{{ 'themes_page.choose_territory_page.no_data_before_selection' | transloco }}</p>
+    </section>
+  </main>
+}
